@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Inputs from "./Inputs";
 import PersonsList from "./PersonsList";
 
@@ -21,16 +21,41 @@ export default function MyDemo(props) {
   const btnAddData = () => {
 
     let num1 = 8;
-    setData({ num1, num2: data.num2 });
+    //setData({ num1, num2: data.num2 });
+    setData({ ...data, num1 });
+  }
+
+  const delName = (name) => {
+    console.log(name);
+    let newP = persons.filter(per=> per !== name);
+    console.log(newP);    
+    setPersons(newP);
   }
 
 
   const getName = (name) => {
     console.log(name);
     let newPersons = [...persons, name];
-    console.log(newPersons);    
+    console.log(newPersons);
     setPersons(newPersons);
   }
+
+  useEffect(() => {
+    console.log('effect');
+  });
+
+  useEffect(() => {
+    console.log('effect count or count2');
+  }, [count, count2]);
+
+  useEffect(() => {
+    console.log('did mount!');
+
+    return () => {
+      console.log('will unmount!');
+    }
+  }, []);
+
 
   console.log('mydemo after');
 
@@ -52,7 +77,7 @@ export default function MyDemo(props) {
       <hr />
 
       <Inputs sendName={getName} />
-      <PersonsList persons={persons} />
+      <PersonsList persons={persons} delName={delName} />
     </div>
   )
 }

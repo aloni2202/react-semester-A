@@ -7,8 +7,13 @@ export default function PersonsList(props) {
   //   return <li key={ind}>{per}</li>;
   // });
 
+
+
   let personsStr = props.persons.map((per, ind) =>
-    <li key={ind}>{per}</li>
+    <li key={ind}>{per}
+      <span style={{ color: 'red', cursor: 'crosshair' }}
+        onClick={() => props.delName(per)}
+      >X</span> </li>
   );
 
 
