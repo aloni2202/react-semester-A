@@ -27,11 +27,18 @@ export default function MyDemo(props) {
 
   const delName = (name) => {
     console.log(name);
-    let newP = persons.filter(per=> per !== name);
-    console.log(newP);    
+    let newP = persons.filter(per => per !== name);
+    console.log(newP);
     setPersons(newP);
   }
 
+  const updateName = (name) => {
+    console.log(name);
+    let newPersons = [...persons];
+    let ind = newPersons.findIndex(per => per === name);
+    newPersons[ind] += ":)";
+    setPersons(newPersons);
+  }
 
   const getName = (name) => {
     console.log(name);
@@ -77,7 +84,10 @@ export default function MyDemo(props) {
       <hr />
 
       <Inputs sendName={getName} />
-      <PersonsList persons={persons} delName={delName} />
+      <PersonsList
+        persons={persons}
+        updateName={updateName}
+        delName={delName} />
     </div>
   )
 }

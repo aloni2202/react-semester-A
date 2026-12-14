@@ -13,7 +13,11 @@ export default function PersonsList(props) {
     <li key={ind}>{per}
       <span style={{ color: 'red', cursor: 'crosshair' }}
         onClick={() => props.delName(per)}
-      >X</span> </li>
+      > X </span>
+      <span style={{ color: 'blue', cursor: 'crosshair' }}
+        onClick={() => props.updateName(per)}
+      > U </span>
+    </li>
   );
 
 
